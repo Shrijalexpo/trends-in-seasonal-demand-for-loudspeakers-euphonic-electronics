@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noai, noimageai" />
+  <title>BDM Capstone Wiki · Euphonic Electronics (LUXCO)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="mobile-bar">
+    <strong>Euphonic Electronics · BDM Wiki</strong>
+    <button class="theme-btn" id="menu-toggle" type="button">Menu</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">IIT Madras BS · BDM Capstone</span>
+        <h1>Euphonic Electronics</h1>
+        <span class="brand-sub">Seasonal Demand &amp; Production Planning</span>
+      </div>
+
+      <input id="wiki-search" class="search-box" type="search" placeholder="Filter wiki sections..." aria-label="Filter wiki sections" />
+
+      <nav class="nav-group" aria-label="Wiki navigation">
+        <div class="nav-label">Overview</div>
+        <a class="nav-link active" href="#executive-summary">Executive Summary</a>
+        <a class="nav-link" href="#organisation">Organisation &amp; Problem Scope</a>
+        <a class="nav-link" href="#data-governance">Data Collection &amp; Cleaning</a>
+
+        <div class="nav-label">Core Analysis</div>
+        <a class="nav-link" href="#ps1">PS1 · Seasonality &amp; Concentration</a>
+        <a class="nav-link" href="#ps2">PS2 · Workforce &amp; Overtime</a>
+        <a class="nav-link" href="#ps3">PS3 · Forecasting &amp; Validation</a>
+
+        <div class="nav-label">Outcomes &amp; Media</div>
+        <a class="nav-link" href="#recommendations">Strategic Recommendations</a>
+        <a class="nav-link" href="#interaction-video">Owner Interaction Video</a>
+        <a class="nav-link" href="#downloads">Reports &amp; Workbooks</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Shrijal Gupta · 23f2002752</span>
+        <button class="theme-btn" id="theme-toggle" type="button">Theme</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero" id="executive-summary">
+        <div class="hero-kicker">IIT Madras Online BS Degree Program · Business Data Management Capstone</div>
+        <h2>Trends in Seasonal Demand for Loudspeakers and Their Impact on Production Planning</h2>
+        <p>
+          A primary-data case study of <strong>M/s Euphonic Electronics (LUXCO Brand)</strong> examining two financial years of B2B sales invoices,
+          53 weeks of assembly-floor attendance and overtime, and short-term revenue forecasting to improve production planning.
+        </p>
+        <div class="meta-pills">
+          <span class="pill">Author: Shrijal Gupta (23f2002752)</span>
+          <span class="pill">FY 2024–25 &amp; FY 2025–26</span>
+          <span class="pill">208 Cleaned Invoices · 53 Workforce Weeks</span>
+        </div>
+      </header>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Net Sales (ex-GST)</div>
+          <div class="kpi-value">₹42.46 L</div>
+          <div class="kpi-sub">₹42,45,893 across 23 observed months</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Aggregate Volume</div>
+          <div class="kpi-value">194,668</div>
+          <div class="kpi-sub">Units across 208 cleaned invoices</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Top-3 Customer Share</div>
+          <div class="kpi-value">64.28%</div>
+          <div class="kpi-sub">Customer AP alone = 38.18%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Peak-Month Uplift</div>
+          <div class="kpi-value">+24% / +30%</div>
+          <div class="kpi-sub">Mar, Oct, Nov vs. other months</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sales–Overtime r</div>
+          <div class="kpi-value">+0.488</div>
+          <div class="kpi-sub">R² = 0.239 · Peak Nov 2025 (24.35h)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">FY 26–27 Forecast</div>
+          <div class="kpi-value">₹21.8–23.1 L</div>
+          <div class="kpi-sub">Bounded range across 3 models</div>
+        </div>
+      </div>
+
+      <section class="wiki-section" id="organisation">
+        <h3><span class="section-tag">Context</span> Organisation Background &amp; Problem Statements</h3>
+        <p>
+          <strong>M/s Euphonic Electronics</strong> manufactures loudspeakers and audio components under the <strong>LUXCO</strong> brand.
+          Founded in 1958 as a PA equipment maker and upgraded with in-house Japanese machinery by 1972, it operates as a long-standing Indian OEM supplier.
+          Despite decades of manufacturing experience, production scheduling has remained largely order-driven without structured SKU-level demand analytics.
+        </p>
+
+        <div class="flow-grid">
+          <div class="flow-step step-red">
+            <strong>PS1 · Demand &amp; Concentration</strong>
+            <span>Evaluate monthly sales &amp; volume trends, March/Oct/Nov seasonal spikes, and customer/city concentration.</span>
+          </div>
+          <div class="flow-step step-teal">
+            <strong>PS2 · Workforce &amp; Overtime</strong>
+            <span>Quantify weekly assembly attendance (10,404 hrs), overtime allocation (159.72 hrs), and association with sales.</span>
+          </div>
+          <div class="flow-step">
+            <strong>PS3 · Sales Forecasting</strong>
+            <span>Compare SES (α = 0.10), 4-Month Moving Average, and Linear Trend on a 6-month holdout to project FY 2026–27.</span>
+          </div>
+          <div class="flow-step step-amber">
+            <strong>Decision Impact</strong>
+            <span>Deliver a practical data-governance, shift-planning, and customer-diversification roadmap.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="wiki-section" id="data-governance">
+        <h3><span class="section-tag">Data</span> Collection, Schema &amp; Cleaning Audit</h3>
+        <p>
+          All records were collected directly from primary sources at Euphonic Electronics: B2B invoice summaries supplied in person by the business owner,
+          handwritten assembly-floor attendance registers (53 weeks, 9 workers, 6-day workweek), and overtime estimates gathered through interviews with the assembly manager and workers.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Issue Type</th>
+                <th>FY</th>
+                <th>Invoice / Period</th>
+                <th>Raw Dataset Observation</th>
+                <th>Resolution Applied</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Date correction</td>
+                <td>FY 2024–25</td>
+                <td>Invoice 029</td>
+                <td>Recorded as <code>22.07.23</code></td>
+                <td>Corrected to <code>22.07.24</code></td>
+              </tr>
+              <tr>
+                <td>Date correction</td>
+                <td>FY 2024–25</td>
+                <td>Invoice 051</td>
+                <td>Recorded as <code>26.06.24</code></td>
+                <td>Corrected to <code>26.09.24</code></td>
+              </tr>
+              <tr>
+                <td>Exact duplicates</td>
+                <td>FY 2025–26</td>
+                <td>Invoices 007–012</td>
+                <td>Six identical invoice rows appeared twice</td>
+                <td>Removed 6 repeated rows</td>
+              </tr>
+              <tr>
+                <td>Missing period</td>
+                <td>FY 2025–26</td>
+                <td>April 2025</td>
+                <td>No invoice rows supplied (first invoice <code>12.05.25</code>)</td>
+                <td>Left blank (treated as missing, not zero)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>Key Data Limitations &amp; Privacy:</strong> Invoices record aggregate quantities per bill rather than SKU/model line items, so individual speaker categories (e.g., Party DJ speakers) cannot be isolated yet. Overtime hours are indicative estimates rather than verified biometric clock-in/out logs. To protect commercial and employee privacy, customer and worker names are anonymized using initials codes and raw/cleaned invoice sheets have been removed from the public Excel workbooks.
+        </div>
+      </section>
+
+      <section class="wiki-section" id="ps1">
+        <h3><span class="section-tag">PS1</span> Seasonal Demand &amp; Customer Concentration</h3>
+        <p>
+          Across 23 observed months, monthly net sales averaged <strong>₹1,84,604</strong> (median ₹1,84,429; SD ₹41,355), ranging from ₹94,422 (May 2025) to ₹2,49,334 (March 2025).
+          Selected festive/event months (<strong>March, October, November</strong>) averaged <strong>+24.08%</strong> higher aggregate unit volume in FY 2024–25 (10,508 vs. 8,469 units) and <strong>+29.83%</strong> higher in FY 2025–26 (9,488 vs. 7,308 units).
+        </p>
+
+        <div class="chart-card">
+          <div class="chart-title">Monthly Net Sales ex-GST (Apr 2024 – Mar 2026)</div>
+          <div class="chart-subtitle">Crimson bars highlight selected seasonal months (March, October, November). April 2025 is missing in source records.</div>
+          <div id="chart-monthly"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Customer Revenue Concentration (Top Accounts = 64.28% in Top 3)</div>
+          <div class="chart-subtitle">Share of total ₹42.46 L net sales ex-GST across 25 B2B accounts.</div>
+          <div id="chart-customers"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Leading City</th>
+                <th class="num">Invoices</th>
+                <th class="num">Net Sales ex-GST (₹)</th>
+                <th class="num">Recorded Units</th>
+                <th class="num">Revenue Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Haridwar</td><td class="num">50</td><td class="num">16,21,285</td><td class="num">82,800</td><td class="num">38.18%</td></tr>
+              <tr><td>Pune</td><td class="num">50</td><td class="num">11,24,319</td><td class="num">48,148</td><td class="num">26.48%</td></tr>
+              <tr><td>Mumbai</td><td class="num">17</td><td class="num">4,74,955</td><td class="num">25,800</td><td class="num">11.19%</td></tr>
+              <tr><td>Chennai</td><td class="num">27</td><td class="num">4,50,864</td><td class="num">16,580</td><td class="num">10.62%</td></tr>
+              <tr><td>Noida</td><td class="num">8</td><td class="num">1,35,072</td><td class="num">5,640</td><td class="num">3.18%</td></tr>
+              <tr><td>Mirzapur</td><td class="num">26</td><td class="num">1,23,571</td><td class="num">4,166</td><td class="num">2.91%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wiki-section" id="ps2">
+        <h3><span class="section-tag">PS2</span> Workforce Attendance, Overtime &amp; Sales Relationship</h3>
+        <p>
+          Over 53 weekly periods (9 assembly workers), cumulative attendance totaled <strong>1,300.5 worker-days (10,404 implied hours)</strong> plus 17 additional worker-days beyond the standard 6-day workweek.
+          Numeric overtime entries totaled <strong>159.72 hours</strong>, heavily concentrated among three workers — <strong>Worker PR (29.9%)</strong>, <strong>Worker MM (26.4%)</strong>, and <strong>Worker SS (25.2%)</strong> — accounting for <strong>81.5%</strong> of all logged overtime.
+        </p>
+
+        <div class="chart-card">
+          <div class="chart-title">Monthly Net Sales vs. Calendar-Allocated Overtime (May 2025 – Mar 2026)</div>
+          <div class="chart-subtitle">Bars = Net Sales (₹); Teal line = Allocated Overtime (hrs). Peak overtime occurred in Nov 2025 (24.35 hrs) and Oct 2025 (19.28 hrs).</div>
+          <div id="chart-overtime"></div>
+        </div>
+
+        <div class="callout good">
+          <strong>Descriptive Association (11 synchronized months):</strong> Pearson <strong>r = +0.488</strong> (R² = 0.239, fitted slope ₹3,693 per estimated overtime hour). Higher-sales months generally coincided with higher overtime, though this small-sample descriptive association does not establish causality or represent an overtime wage rate.
+        </div>
+      </section>
+
+      <section class="wiki-section" id="ps3">
+        <h3><span class="section-tag">PS3</span> Sales Forecasting &amp; Holdout Validation</h3>
+        <p>
+          Three forecasting methods were evaluated on a <strong>six-month chronological holdout (October 2025 – March 2026)</strong> using one-step-ahead forecasting,
+          then projected forward from the 31 March 2026 origin across FY 2026–27 (April 2026 – March 2027).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forecasting Model</th>
+                <th class="num">MAE (₹)</th>
+                <th class="num">RMSE (₹)</th>
+                <th class="num">MAPE</th>
+                <th class="num">Mean Bias (₹)</th>
+                <th class="num">FY 26–27 Total</th>
+                <th class="num">Monthly Avg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Simple Exponential Smoothing (α = 0.10)</strong></td>
+                <td class="num">35,102</td>
+                <td class="num"><strong>38,826</strong></td>
+                <td class="num">20.84%</td>
+                <td class="num">+3,802</td>
+                <td class="num">₹21,92,312</td>
+                <td class="num">₹1,82,693</td>
+              </tr>
+              <tr>
+                <td><strong>Four-Month Moving Average</strong></td>
+                <td class="num"><strong>35,081</strong></td>
+                <td class="num">42,156</td>
+                <td class="num"><strong>20.80%</strong></td>
+                <td class="num">+2,781</td>
+                <td class="num">₹23,05,587</td>
+                <td class="num">₹1,92,132</td>
+              </tr>
+              <tr>
+                <td><strong>Linear Trend Projection</strong></td>
+                <td class="num">36,419</td>
+                <td class="num">40,792</td>
+                <td class="num">21.56%</td>
+                <td class="num">+4,530</td>
+                <td class="num">₹21,79,447</td>
+                <td class="num">₹1,81,621</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Planning Interpretation:</strong> All three models landed near ~21% MAPE on the 6-month holdout and exhibited slight positive bias (under-forecasting). Rather than locking to one point estimate, management should treat <strong>₹21.79 L – ₹23.06 L</strong> as a bounded company-wide revenue reference reconciled against confirmed order backlogs and shop-floor capacity.
+        </div>
+      </section>
+
+      <section class="wiki-section" id="recommendations">
+        <h3><span class="section-tag">Action Plan</span> Strategic Recommendations</h3>
+        <div class="rec-grid">
+          <div class="rec-box">
+            <h4>PS1 · Customers &amp; SKUs</h4>
+            <ul>
+              <li>Diversify B2B OEM/distributor accounts to lower 64.28% Top-3 exposure.</li>
+              <li>Track repeat-account order cadence across the fiscal year.</li>
+              <li>Capture line-item SKU code, category, quantity, and net price on every bill.</li>
+              <li>Prioritise high contribution-per-production-hour models once SKU data exists.</li>
+            </ul>
+          </div>
+          <div class="rec-box">
+            <h4>PS2 · Workforce &amp; Overtime</h4>
+            <ul>
+              <li>Pre-plan shifts ahead of March, October, and November demand surges.</li>
+              <li>Cross-train staff so overtime is not concentrated (81.5%) in 3 workers.</li>
+              <li>Use supervisor pre-approval rather than an unrealistic overtime ban.</li>
+              <li>Adopt daily clock-in/clock-out logs linked to work orders and finished units.</li>
+            </ul>
+          </div>
+          <div class="rec-box">
+            <h4>PS3 · Data &amp; Forecasting</h4>
+            <ul>
+              <li>Standardise monthly invoice files and audit for missing months or duplicates.</li>
+              <li>Maintain an order book (order date, expected vs. actual dispatch, backlog).</li>
+              <li>Log opening stock, WIP, material availability, and machine hours.</li>
+              <li>Build multi-year monthly history to enable seasonal SKU forecasting.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="wiki-section" id="interaction-video">
+        <h3><span class="section-tag">Field Evidence</span> Business Owner Interaction Video</h3>
+        <p>
+          Primary field interview with the business owner of <strong>M/s Euphonic Electronics (LUXCO)</strong> discussing order-driven manufacturing, seasonal demand surges, and assembly-floor constraints.
+          Edited in VN Video Editor (trimmed opening settling frames, audio denoised &amp; boosted for clarity, lower-third speaker labels and title/closing cards added, compressed from 646 MB to 59 MB 720p MP4 for GitHub).
+        </p>
+        <div class="video-card">
+          <video controls preload="metadata">
+            <source src="./media/euphonic-electronics-owner-interaction.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video. <a href="./media/euphonic-electronics-owner-interaction.mp4">Download the MP4 directly</a>.
+          </video>
+        </div>
+      </section>
+
+      <section class="wiki-section" id="downloads">
+        <h3><span class="section-tag">Library</span> Reports &amp; Excel Workbooks</h3>
+        <div class="file-grid">
+          <a class="file-card" href="./files/01-proposal-report.pdf" target="_blank" rel="noopener">
+            <div>
+              <div class="file-type">PDF · 7 Pages</div>
+              <div class="file-name">01 · Proposal Report</div>
+              <div class="file-desc">Problem statements, organisation background, methodology, and capstone timeline.</div>
+            </div>
+          </a>
+          <a class="file-card" href="./files/02-mid-term-report.pdf" target="_blank" rel="noopener">
+            <div>
+              <div class="file-type">PDF · 13 Pages</div>
+              <div class="file-name">02 · Mid-Term Report</div>
+              <div class="file-desc">Proof of originality, metadata, descriptive statistics, and preliminary analysis.</div>
+            </div>
+          </a>
+          <a class="file-card" href="./files/03-end-term-report.pdf" target="_blank" rel="noopener">
+            <div>
+              <div class="file-type">PDF · 22 Pages</div>
+              <div class="file-name">03 · End-Term Final Report</div>
+              <div class="file-desc">Complete PS1, PS2, and PS3 statistical findings, model validation, and recommendations.</div>
+            </div>
+          </a>
+          <a class="file-card" href="./files/04-final-presentation.pdf" target="_blank" rel="noopener">
+            <div>
+              <div class="file-type">PDF · 10 Slides</div>
+              <div class="file-name">04 · Final Presentation</div>
+              <div class="file-desc">Executive slide deck summarizing findings and production planning roadmap.</div>
+            </div>
+          </a>
+          <a class="file-card" href="./files/bdm-analysis-workbook.xlsx" download>
+            <div>
+              <div class="file-type">Excel Workbook · 12 Analysis Sheets</div>
+              <div class="file-name">BDM Analysis Workbook (Anonymized)</div>
+              <div class="file-desc">Aggregated monthly, YoY, anonymized customer, city, seasonality, and backtest sheets (raw/cleaned invoices removed).</div>
+            </div>
+          </a>
+          <a class="file-card" href="./files/bdm-end-term-analysis.xlsx" download>
+            <div>
+              <div class="file-type">Excel Workbook · 15 Analysis Sheets</div>
+              <div class="file-name">BDM End-Term Analysis (Anonymized)</div>
+              <div class="file-desc">Anonymized workforce attendance, overtime allocation, regression, and FY 2026–27 forecast scenarios (cleaned invoices removed).</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <footer class="wiki-section" style="margin-top:2rem;font-size:0.86rem;opacity:0.85;">
+        <strong>Copyright &copy; 2026 Shrijal Gupta. All Rights Reserved.</strong>
+        Published strictly for portfolio showcase and academic review. Copying, reproducing, redistributing, submitting as academic coursework (plagiarism), automated scraping, or using any part of this project for AI/ML training without prior written permission is strictly prohibited.
+      </footer>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
